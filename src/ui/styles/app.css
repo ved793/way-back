@@ -1,0 +1,97 @@
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) clamp(0.9rem, 3vw, 2rem) max(1rem, env(safe-area-inset-bottom));
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.masthead {
+  display: grid;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.55rem;
+}
+
+.masthead__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.masthead__title {
+  margin: 0;
+  font-size: clamp(1.9rem, 1.2rem + 3vw, 2.9rem);
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  line-height: 1;
+  font-weight: 600;
+  text-shadow: var(--letterpress);
+}
+
+.masthead__date {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.masthead__meta {
+  display: flex;
+  gap: clamp(0.75rem, 3vw, 1.6rem);
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.masthead__meta dt {
+  display: inline;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+}
+
+.masthead__meta dd {
+  display: inline;
+  margin: 0 0 0 0.35rem;
+  color: var(--ink);
+}
+
+.board {
+  display: grid;
+  gap: clamp(0.75rem, 2vh, 1.25rem);
+  align-content: start;
+}
+
+.board__intro {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.board__intro strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.countdown {
+  display: flex;
+  gap: 0.5rem 1.25rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.countdown strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,26 @@
+{
+  "name": "way-back",
+  "private": true,
+  "version": "1.0.0",
+  "description": "WAY BACK — a free, accountless daily history timeline game.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fetch-citations": "node scripts/fetch-citation-titles.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "happy-dom": "21.0.4",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
+  }
+}
