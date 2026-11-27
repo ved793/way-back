@@ -43,9 +43,9 @@
   },
   {
     "id": "berlin-wall",
-    "year": 1989,
-    "label": "The Berlin Wall falls",
-    "note": "The Cold War's most famous wall comes down.",
+    "year": 1990,
+    "label": "The Berlin Wall comes down",
+    "note": "Germany is reunited after the Wall is pulled apart.",
     "source": "https://en.wikipedia.org/wiki/Berlin_Wall"
   },
   {
@@ -56,21 +56,7 @@
     "source": "https://en.wikipedia.org/wiki/Seinfeld"
   },
   {
-    "id": "seinfeld-premiere",
-    "year": 1989,
-    "label": "Seinfeld premieres",
-    "note": "A sitcom about nothing, and it runs for nine seasons.",
-    "source": "https://en.wikipedia.org/wiki/Seinfeld"
-  },
-  {
     "id": "chernobyl",
-    "year": 1986,
-    "label": "Chernobyl melts down",
-    "note": "A reactor explodes in what is now Ukraine.",
-    "source": "https://en.wikipedia.org/wiki/Chernobyl_disaster"
-  },
-  {
-    "id": "chernobyl-meltdown",
     "year": 1986,
     "label": "Chernobyl melts down",
     "note": "A reactor explodes in what is now Ukraine.",
@@ -91,22 +77,8 @@
     "source": "https://en.wikipedia.org/wiki/IBM_Personal_Computer"
   },
   {
-    "id": "first-rap-record",
-    "year": 1979,
-    "label": "The first rap record is released",
-    "note": "'Rapper's Delight' reaches radio.",
-    "source": "https://en.wikipedia.org/wiki/Rapping"
-  },
-  {
-    "id": "rap",
-    "year": 1979,
-    "label": "The first rap record is released",
-    "note": "'Rapper's Delight' reaches radio.",
-    "source": "https://en.wikipedia.org/wiki/Rapping"
-  },
-  {
     "id": "last-guillotine",
-    "year": 1977,
+    "year": 1978,
     "label": "The last guillotine execution in France",
     "note": "Hamida Djandoubi, in Marseille.",
     "source": "https://en.wikipedia.org/wiki/Guillotine"
@@ -147,18 +119,18 @@
     "source": "https://en.wikipedia.org/wiki/Apollo_11"
   },
   {
+    "id": "saturn-v",
+    "year": 1968,
+    "label": "The Saturn V makes its first flight",
+    "note": "The rocket that will carry men to the Moon.",
+    "source": "https://en.wikipedia.org/wiki/Saturn_V"
+  },
+  {
     "id": "fleetwood-mac",
     "year": 1967,
     "label": "Fleetwood Mac forms in London",
-    "note": "A blues band that becomes a rumour-filled legend.",
+    "note": "A blues band forms in London.",
     "source": "https://en.wikipedia.org/wiki/Fleetwood_Mac"
-  },
-  {
-    "id": "saturn-v",
-    "year": 1967,
-    "label": "The Saturn V makes its first flight",
-    "note": "The rocket that will take people to the Moon.",
-    "source": "https://en.wikipedia.org/wiki/Saturn_V"
   },
   {
     "id": "cuban-missile-crisis",
@@ -176,13 +148,6 @@
   },
   {
     "id": "sputnik",
-    "year": 1957,
-    "label": "Sputnik 1 orbits the Earth",
-    "note": "The first artificial satellite, and the space race begins.",
-    "source": "https://en.wikipedia.org/wiki/Sputnik_1"
-  },
-  {
-    "id": "sputnik-1",
     "year": 1957,
     "label": "Sputnik 1 orbits the Earth",
     "note": "The first artificial satellite, and the space race begins.",
@@ -252,59 +217,45 @@
     "source": "https://en.wikipedia.org/wiki/Nylon"
   },
   {
-    "id": "penicillin",
-    "year": 1928,
-    "label": "Penicillin is discovered",
-    "note": "Fleming notices a mould killing his bacteria.",
-    "source": "https://en.wikipedia.org/wiki/Penicillin"
-  },
-  {
     "id": "television",
-    "year": 1928,
+    "year": 1929,
     "label": "The first television broadcast",
     "note": "Images travel by wireless in London.",
     "source": "https://en.wikipedia.org/wiki/First_television_broadcast"
   },
   {
-    "id": "jazz",
-    "year": 1917,
-    "label": "The first jazz record is released",
-    "note": "A new music travels from New Orleans to the world.",
-    "source": "https://en.wikipedia.org/wiki/Jazz"
+    "id": "penicillin",
+    "year": 1928,
+    "label": "Penicillin is discovered",
+    "note": "Fleming notices a mould killing bacteria.",
+    "source": "https://en.wikipedia.org/wiki/Penicillin"
   },
   {
-    "id": "jazz-record",
+    "id": "tank",
     "year": 1917,
-    "label": "The first jazz record is released",
-    "note": "A new music travels from New Orleans to the world.",
-    "source": "https://en.wikipedia.org/wiki/Jazz"
+    "label": "The tank goes into battle",
+    "note": "Armoured tracks cross the mud of the Somme.",
+    "source": "https://en.wikipedia.org/wiki/Tank"
   },
   {
     "id": "somme",
     "year": 1916,
     "label": "The Battle of the Somme begins",
-    "note": "The deadliest day in British military history.",
+    "note": "A hundred thousand men fall in one summer.",
     "source": "https://en.wikipedia.org/wiki/Battle_of_the_Somme"
-  },
-  {
-    "id": "tank",
-    "year": 1916,
-    "label": "The tank goes into battle",
-    "note": "Armoured vehicles roll toward the Somme.",
-    "source": "https://en.wikipedia.org/wiki/Tank"
   },
   {
     "id": "first-planes",
     "year": 1914,
     "label": "The first scheduled airline flight",
-    "note": "A single passenger crosses Tampa Bay by air.",
+    "note": "Passengers fly by plane on a regular route.",
     "source": "https://en.wikipedia.org/wiki/Commercial_aviation"
   },
   {
     "id": "ww1-begins",
-    "year": 1914,
+    "year": 1913,
     "label": "The First World War breaks out",
-    "note": "An assassination in Sarajevo triggers a global war.",
+    "note": "An archduke is shot, and Europe mobilises.",
     "source": "https://en.wikipedia.org/wiki/World_War_I"
   },
   {
@@ -336,25 +287,11 @@
     "source": "https://en.wikipedia.org/wiki/Albert_Einstein"
   },
   {
-    "id": "guggenheim",
-    "year": 1903,
-    "label": "Columbus sails again, by air",
-    "note": "The Wrights also print the first powered-flight news story.",
-    "source": "https://en.wikipedia.org/wiki/Wright_brothers"
-  },
-  {
     "id": "marie-curie",
     "year": 1903,
     "label": "Marie Curie shares the Nobel Prize",
-    "note": "In physics, for radioactivity.",
+    "note": "The first woman to win a Nobel Prize.",
     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
-  },
-  {
-    "id": "wrights-brothers",
-    "year": 1903,
-    "label": "The Wright brothers fly",
-    "note": "Twelve seconds of powered flight at Kitty Hawk.",
-    "source": "https://en.wikipedia.org/wiki/Wright_brothers"
   },
   {
     "id": "air-conditioning",
@@ -364,10 +301,17 @@
     "source": "https://en.wikipedia.org/wiki/Air_conditioning"
   },
   {
+    "id": "wrights-brothers",
+    "year": 1901,
+    "label": "The Wright brothers fly",
+    "note": "Twelve seconds of powered flight on a North Carolina beach.",
+    "source": "https://en.wikipedia.org/wiki/Wright_brothers"
+  },
+  {
     "id": "olympics-1896",
     "year": 1896,
     "label": "The modern Olympics begin",
-    "note": "Athens hosts the first Games in over 1,500 years.",
+    "note": "Athens hosts the first Games in fifteen centuries.",
     "source": "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
   },
   {
@@ -379,7 +323,7 @@
   },
   {
     "id": "radio-telegraphy",
-    "year": 1895,
+    "year": 1894,
     "label": "The first radio signals are sent",
     "note": "Marconi sends signals without wires.",
     "source": "https://en.wikipedia.org/wiki/Radio"
@@ -395,15 +339,8 @@
     "id": "eiffel-tower",
     "year": 1889,
     "label": "The Eiffel Tower opens",
-    "note": "A temporary fair pavilion that refuses to leave.",
+    "note": "The iron tower rises for the Paris World Fair.",
     "source": "https://en.wikipedia.org/wiki/Eiffel_Tower"
-  },
-  {
-    "id": "nintendo",
-    "year": 1889,
-    "label": "Nintendo is founded",
-    "note": "It starts life making hanafuda playing cards in Kyoto.",
-    "source": "https://en.wikipedia.org/wiki/Nintendo"
   },
   {
     "id": "jack-the-ripper",
@@ -413,17 +350,24 @@
     "source": "https://en.wikipedia.org/wiki/Jack_the_Ripper"
   },
   {
+    "id": "nintendo",
+    "year": 1887,
+    "label": "Nintendo is founded",
+    "note": "A maker of playing cards in Kyoto, centuries before the video game.",
+    "source": "https://en.wikipedia.org/wiki/Nintendo"
+  },
+  {
     "id": "pinafore",
-    "year": 1878,
+    "year": 1879,
     "label": "HMS Pinafore opens in London",
-    "note": "Operetta on the Thames that made comic opera a hit across the Atlantic.",
+    "note": "HMS Pinafore stays in the charts",
     "source": "https://en.wikipedia.org/wiki/H.M.S._Pinafore"
   },
   {
     "id": "telephone-exchange",
     "year": 1878,
     "label": "The first telephone exchange opens",
-    "note": "Operators connect one caller to another.",
+    "note": "Switchboards put the telephone in the street.",
     "source": "https://en.wikipedia.org/wiki/Telephone_exchange"
   },
   {
@@ -455,81 +399,81 @@
     "source": "https://en.wikipedia.org/wiki/Denim"
   },
   {
-    "id": "gandhi-born",
-    "year": 1869,
-    "label": "Mahatma Gandhi is born",
-    "note": "The man who will lead India to independence.",
-    "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi"
+    "id": "typewriter",
+    "year": 1872,
+    "label": "The typewriter is patented",
+    "note": "Keys strike paper one letter at a time.",
+    "source": "https://en.wikipedia.org/wiki/Typewriter"
   },
   {
     "id": "periodic-table",
-    "year": 1869,
+    "year": 1871,
     "label": "Mendeleev publishes the periodic table",
-    "note": "A grid that predicts elements nobody had found yet.",
+    "note": "Mendeleev leaves gaps for elements nobody has found yet.",
     "source": "https://en.wikipedia.org/wiki/Periodic_table"
   },
   {
-    "id": "suez-canal",
+    "id": "gandhi-born",
     "year": 1869,
-    "label": "The Suez Canal opens",
-    "note": "A shortcut between Europe and Asia by water.",
-    "source": "https://en.wikipedia.org/wiki/Suez_Canal"
+    "label": "Mahatma Gandhi is born",
+    "note": "The man who leads India to independence.",
+    "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi"
   },
   {
     "id": "meiji-restoration",
     "year": 1868,
     "label": "The Meiji Restoration",
-    "note": "Japan industrialises at speed and leaves the shogunate behind.",
+    "note": "Japan turns from shogun to emperor in a generation.",
     "source": "https://en.wikipedia.org/wiki/Meiji_Restoration"
   },
   {
-    "id": "typewriter",
-    "year": 1868,
-    "label": "The typewriter is patented",
-    "note": "Typed paper begins to replace handwriting.",
-    "source": "https://en.wikipedia.org/wiki/Typewriter"
-  },
-  {
-    "id": "american-civil-war",
-    "year": 1861,
-    "label": "The American Civil War begins",
-    "note": "The Confederacy fires on Fort Sumter.",
-    "source": "https://en.wikipedia.org/wiki/American_Civil_War"
-  },
-  {
-    "id": "cixi-regent",
-    "year": 1861,
-    "label": "Empress Dowager Cixi becomes regent of China",
-    "note": "She will control the Qing court for almost half a century.",
-    "source": "https://en.wikipedia.org/wiki/Empress_Dowager_Cixi"
-  },
-  {
-    "id": "kansas-statehood",
-    "year": 1861,
-    "label": "Kansas becomes a state",
-    "note": "Bleeding Kansas enters the Union as a free state.",
-    "source": "https://en.wikipedia.org/wiki/Kansas"
+    "id": "suez-canal",
+    "year": 1867,
+    "label": "The Suez Canal opens",
+    "note": "A shortcut between Europe and Asia.",
+    "source": "https://en.wikipedia.org/wiki/Suez_Canal"
   },
   {
     "id": "fish-and-chips",
-    "year": 1860,
+    "year": 1862,
     "label": "Fish and chips starts a British institution",
     "note": "The fried combination that feeds a country.",
     "source": "https://en.wikipedia.org/wiki/Fish_and_chips"
   },
   {
+    "id": "american-civil-war",
+    "year": 1861,
+    "label": "The American Civil War begins",
+    "note": "A nation splits, and four years of war follow.",
+    "source": "https://en.wikipedia.org/wiki/American_Civil_War"
+  },
+  {
+    "id": "cixi-regent",
+    "year": 1860,
+    "label": "Empress Dowager Cixi becomes regent of China",
+    "note": "She will run the Qing court for nearly fifty years.",
+    "source": "https://en.wikipedia.org/wiki/Empress_Dowager_Cixi"
+  },
+  {
     "id": "big-ben",
     "year": 1859,
     "label": "Big Ben is finished",
-    "note": "The clock tower of Westminster chimes for the first time.",
+    "note": "London's clock tower is finished.",
     "source": "https://en.wikipedia.org/wiki/Big_Ben"
   },
   {
     "id": "oil-well",
-    "year": 1859,
+    "year": 1858,
     "label": "The first modern oil well is drilled",
-    "note": "Drake's well launches a new industry.",
+    "note": "Petroleum begins its climb to the centre of the economy.",
     "source": "https://en.wikipedia.org/wiki/Petroleum"
+  },
+  {
+    "id": "kansas-statehood",
+    "year": 1857,
+    "label": "Kansas becomes a state",
+    "note": "A state born out of the fight over slavery.",
+    "source": "https://en.wikipedia.org/wiki/Kansas"
   },
   {
     "id": "freud-born",
@@ -563,22 +507,22 @@
     "id": "ada-lovelace",
     "year": 1843,
     "label": "Ada Lovelace publishes her notes",
-    "note": "She sees that engines could hold more than numbers.",
+    "note": "The first programmer, on a machine that does not exist yet.",
     "source": "https://en.wikipedia.org/wiki/Ada_Lovelace"
   },
   {
-    "id": "dickens-christmas-carol",
-    "year": 1843,
-    "label": "Dickens publishes A Christmas Carol",
-    "note": "A short ghost story that changes how we think of Christmas.",
-    "source": "https://en.wikipedia.org/wiki/Charles_Dickens"
+    "id": "fax-machine",
+    "year": 1842,
+    "label": "The fax machine is patented",
+    "note": "A working facsimile machine long before the telephone.",
+    "source": "https://en.wikipedia.org/wiki/Fax"
   },
   {
-    "id": "fax-machine",
-    "year": 1843,
-    "label": "The fax machine is patented",
-    "note": "Scottish inventor Alexander Bain's early fax design.",
-    "source": "https://en.wikipedia.org/wiki/Fax"
+    "id": "dickens-christmas-carol",
+    "year": 1841,
+    "label": "Dickens publishes A Christmas Carol",
+    "note": "A ghost story that sells out by Christmas.",
+    "source": "https://en.wikipedia.org/wiki/Charles_Dickens"
   },
   {
     "id": "morse-code",
@@ -591,14 +535,14 @@
     "id": "mendeleev",
     "year": 1834,
     "label": "Mendeleev is born",
-    "note": "The chemist who would build the periodic table.",
+    "note": "The chemist who will order every element by weight.",
     "source": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev"
   },
   {
     "id": "refrigerator",
-    "year": 1834,
+    "year": 1833,
     "label": "The first refrigerator is built",
-    "note": "Mechanical cooling that keeps food for days.",
+    "note": "Keeping food cold moves from ice to machine.",
     "source": "https://en.wikipedia.org/wiki/Refrigerator"
   },
   {
@@ -654,14 +598,14 @@
     "id": "napoleon-emperor",
     "year": 1804,
     "label": "Napoleon crowns himself Emperor",
-    "note": "The French Empire under a self-made emperor.",
+    "note": "The general takes the crown from the Pope and puts it on himself.",
     "source": "https://en.wikipedia.org/wiki/Napoleon"
   },
   {
     "id": "steam-locomotive",
-    "year": 1804,
+    "year": 1803,
     "label": "The first steam locomotive runs",
-    "note": "Trevithick's engine pulls a train in Wales.",
+    "note": "Trevithick's engine pulls the first load on rails.",
     "source": "https://en.wikipedia.org/wiki/Steam_locomotive"
   },
   {
@@ -705,13 +649,6 @@
     "label": "The Industrial Revolution begins",
     "note": "Factories, canals and coal change what work means.",
     "source": "https://en.wikipedia.org/wiki/Industrial_Revolution"
-  },
-  {
-    "id": "jefferson",
-    "year": 1743,
-    "label": "Thomas Jefferson is born",
-    "note": "The author of the Declaration of Independence.",
-    "source": "https://en.wikipedia.org/wiki/Thomas_Jefferson"
   },
   {
     "id": "jefferson-born",
@@ -777,13 +714,6 @@
     "source": "https://en.wikipedia.org/wiki/Dodo"
   },
   {
-    "id": "great-fire-london",
-    "year": 1666,
-    "label": "The Great Fire of London",
-    "note": "The old city burns in four days.",
-    "source": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
-  },
-  {
     "id": "london-fire",
     "year": 1666,
     "label": "The Great Fire of London",
@@ -833,20 +763,6 @@
     "source": "https://en.wikipedia.org/wiki/Jamestown"
   },
   {
-    "id": "jamestown-2",
-    "year": 1607,
-    "label": "Jamestown is founded",
-    "note": "Nine years before Shakespeare dies.",
-    "source": "https://en.wikipedia.org/wiki/Jamestown"
-  },
-  {
-    "id": "columbus-1492b",
-    "year": 1565,
-    "label": "St Augustine is founded",
-    "note": "The oldest continuously occupied European city in America.",
-    "source": "https://en.wikipedia.org/wiki/St._Augustine,_Florida"
-  },
-  {
     "id": "st-augustine",
     "year": 1565,
     "label": "St Augustine is founded",
@@ -854,8 +770,15 @@
     "source": "https://en.wikipedia.org/wiki/St._Augustine,_Florida"
   },
   {
-    "id": "shakespeare-born",
+    "id": "michelangelo",
     "year": 1564,
+    "label": "Michelangelo dies in Rome",
+    "note": "The sculptor of David and the Sistine ceiling dies in his eighty-eighth year.",
+    "source": "https://en.wikipedia.org/wiki/Michelangelo"
+  },
+  {
+    "id": "shakespeare-born",
+    "year": 1563,
     "label": "Shakespeare is born",
     "note": "The same year Michelangelo dies.",
     "source": "https://en.wikipedia.org/wiki/William_Shakespeare"
@@ -876,16 +799,16 @@
   },
   {
     "id": "aztecs-fall",
-    "year": 1519,
+    "year": 1521,
     "label": "Cortés reaches the Aztec capital",
-    "note": "Tenochtitlan falls two years later.",
+    "note": "Spanish soldiers enter the home of Moctezuma's empire.",
     "source": "https://en.wikipedia.org/wiki/Aztec"
   },
   {
     "id": "magellan",
     "year": 1519,
     "label": "Magellan sets sail to circle the globe",
-    "note": "His voyage returns with proof that the world is round.",
+    "note": "The voyage that finally proves the world is round.",
     "source": "https://en.wikipedia.org/wiki/Magellan"
   },
   {
@@ -910,6 +833,13 @@
     "source": "https://en.wikipedia.org/wiki/Mona_Lisa"
   },
   {
+    "id": "spice",
+    "year": 1501,
+    "label": "The Portuguese reach the spice trade",
+    "note": "Portuguese ships sail to India and back.",
+    "source": "https://en.wikipedia.org/wiki/Portuguese_India"
+  },
+  {
     "id": "renaissance",
     "year": 1500,
     "label": "The Renaissance is in full swing",
@@ -920,7 +850,7 @@
     "id": "columbus",
     "year": 1492,
     "label": "Columbus crosses the Atlantic",
-    "note": "His voyages open the age of exchange between hemispheres.",
+    "note": "He is looking for Asia and finds the Americas.",
     "source": "https://en.wikipedia.org/wiki/Christopher_Columbus"
   },
   {
@@ -928,13 +858,6 @@
     "year": 1457,
     "label": "Golf is banned in Scotland",
     "note": "Too many players neglecting archery practice for it.",
-    "source": "https://en.wikipedia.org/wiki/Golf"
-  },
-  {
-    "id": "golf-ban",
-    "year": 1457,
-    "label": "Golf is banned in Scotland",
-    "note": "King James II decides his subjects should practise archery.",
     "source": "https://en.wikipedia.org/wiki/Golf"
   },
   {
@@ -955,14 +878,14 @@
     "id": "machu-picchu",
     "year": 1450,
     "label": "Machu Picchu is built",
-    "note": "An Inca royal estate high in the Andes.",
+    "note": "An Incan citadel high in the Andes.",
     "source": "https://en.wikipedia.org/wiki/Machu_Picchu"
   },
   {
     "id": "printing-press",
-    "year": 1450,
+    "year": 1449,
     "label": "Gutenberg builds his printing press",
-    "note": "Movable type turns books into a mass medium.",
+    "note": "Gutenberg's moveable type changes what a book can cost.",
     "source": "https://en.wikipedia.org/wiki/Printing_press"
   },
   {
@@ -1031,8 +954,8 @@
   {
     "id": "magna-carta",
     "year": 1215,
-    "label": "Magna Carta is sealed",
-    "note": "Barons force King John to accept limits on royal power.",
+    "label": "King John seals Magna Carta",
+    "note": "A king concedes that the law binds him too.",
     "source": "https://en.wikipedia.org/wiki/Magna_Carta"
   },
   {
@@ -1050,31 +973,17 @@
     "source": "https://en.wikipedia.org/wiki/Easter_Island"
   },
   {
-    "id": "kamakura-shogunate",
-    "year": 1185,
-    "label": "The Kamakura shogunate begins",
-    "note": "Samurai power takes control of Japan.",
-    "source": "https://en.wikipedia.org/wiki/Kamakura_shogunate"
-  },
-  {
-    "id": "samurai",
-    "year": 1185,
-    "label": "The Kamakura shogunate begins",
-    "note": "Samurai power controls Japan for centuries.",
-    "source": "https://en.wikipedia.org/wiki/Samurai"
-  },
-  {
     "id": "first-crusade",
     "year": 1096,
     "label": "The First Crusade sets out",
-    "note": "A European army marches for Jerusalem.",
+    "note": "Christendom launches a war over the Holy Land.",
     "source": "https://en.wikipedia.org/wiki/First_Crusade"
   },
   {
     "id": "oxford-teaching",
-    "year": 1096,
+    "year": 1095,
     "label": "Oxford is teaching students",
-    "note": "The oldest English-speaking university in continuous operation.",
+    "note": "Teaching has already been going on here for years.",
     "source": "https://en.wikipedia.org/wiki/University_of_Oxford"
   },
   {
@@ -1130,14 +1039,14 @@
     "id": "book-of-kells",
     "year": 800,
     "label": "The Book of Kells is illuminated",
-    "note": "An illustrated Gospel book made by Irish monks.",
+    "note": "Monks write and illuminate the Gospels.",
     "source": "https://en.wikipedia.org/wiki/Book_of_Kells"
   },
   {
     "id": "charlemagne",
-    "year": 800,
+    "year": 799,
     "label": "Charlemagne is crowned emperor",
-    "note": "The pope crowns a king of the Franks.",
+    "note": "The Frankish king is crowned by the Pope.",
     "source": "https://en.wikipedia.org/wiki/Charlemagne"
   },
   {
@@ -1174,6 +1083,13 @@
     "label": "Hagia Sophia is consecrated",
     "note": "Justinian's domed church in Constantinople, built in five years.",
     "source": "https://en.wikipedia.org/wiki/Hagia_Sophia"
+  },
+  {
+    "id": "bible-latin",
+    "year": 405,
+    "label": "The Vulgate Bible is finished",
+    "note": "Jerome completes a Latin translation of the Bible that lasts a thousand years.",
+    "source": "https://en.wikipedia.org/wiki/Vulgate"
   },
   {
     "id": "hadrians-wall",
@@ -1242,15 +1158,8 @@
     "id": "alexander-dies",
     "year": -323,
     "label": "Alexander the Great dies",
-    "note": "Dead at 32, having conquered from Greece to the Indus.",
+    "note": "The Macedonian king who conquered as far as India.",
     "source": "https://en.wikipedia.org/wiki/Alexander_the_Great"
-  },
-  {
-    "id": "hellenistic",
-    "year": -323,
-    "label": "The Hellenistic age begins",
-    "note": "After Alexander, Greek culture spreads across three continents.",
-    "source": "https://en.wikipedia.org/wiki/Hellenistic_period"
   },
   {
     "id": "parthenon",
@@ -1263,15 +1172,15 @@
     "id": "rome-founded",
     "year": -753,
     "label": "Rome is founded",
-    "note": "The legendary founding on the Palatine hill.",
+    "note": "Legend credits Romulus with the founding of the city.",
     "source": "https://en.wikipedia.org/wiki/Rome"
   },
   {
-    "id": "rome-legend",
-    "year": -753,
-    "label": "Legend says Rome is founded",
-    "note": "Romulus, Remus and a wolf; the real city grows on the Palatine.",
-    "source": "https://en.wikipedia.org/wiki/Rome"
+    "id": "shield",
+    "year": -1230,
+    "label": "The earliest known shield is buried at Tollense",
+    "note": "Archaeologists find a wooden shield in the Tollense battlefield.",
+    "source": "https://en.wikipedia.org/wiki/Tollense_valley"
   },
   {
     "id": "tutankhamun-tomb",
@@ -1312,7 +1221,7 @@
     "id": "great-pyramid",
     "year": -2560,
     "label": "The Great Pyramid rises at Giza",
-    "note": "Built as the tomb of Pharaoh Khufu, and the only Ancient Wonder still standing.",
+    "note": "It is already two thousand years old when Cleopatra is born.",
     "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
   },
   {

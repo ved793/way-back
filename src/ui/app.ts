@@ -1,10 +1,11 @@
 import type { HistoryEvent } from '../core/types';
 import { dateKeyOf, isValidDateKey, ROUND_COUNT } from '../core/board';
 import { formatYear } from '../core/dates';
-import { pickAnchors, pickNeighbours, trapFor, type Trap } from '../core/genesis';
+import { UnplayableBoardError, buildDateKey, pickAnchors, pickNeighbours, playableDateKey, trapFor, type Trap } from '../core/genesis';
 import { fitSpan, clampWidth, xToYear, type AxisGeometry, type AxisRange } from '../core/scale';
 import { formatScore, GRADE_LABEL, shareText, type ShareOutcome } from '../core/score';
 import { clearState, loadState, memoryStorage, saveState, type PersistedState } from '../core/storage';
+import { PRIVACY_POLICY } from '../core/site';
 import { GameStore, type GameSnapshot } from '../core/game';
 import { buildBoard } from '../core/board';
 import type { AppDeps } from './deps';
@@ -60,9 +61,25 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
   injectStyles();
   const storage = deps.storage;
   const byId = new Map(deps.events.map((event) => [event.id, event]));
-  const { dateKey, notice } = resolveDateKey(deps.buildDate, deps.now(), deps.readParams());
-  const { anchors, genesis, gap } = pickAnchors(dateKey, deps.events);
+  const resolved = resolveDateKey(buildDateKey(deps.buildDate), deps.now(), deps.readParams());
+  let dateKey = resolved.dateKey;
+  let notice = resolved.notice;
+  let anchors: ReturnType<typeof pickAnchors>['anchors'];
+  let genesis: ReturnType<typeof pickAnchors>['genesis'];
+  let gap: number;
+  try {
+    ({ anchors, genesis, gap } = pickAnchors(dateKey, deps.events));
+  } catch (error) {
+    // A readable daily board always exists for a shippable dataset; this only
+    // fires for a dataset that fails its own build checks. Never a blank page.
+    if (!(error instanceof UnplayableBoardError)) throw error;
+    dateKey = playableDateKey(dateKey, deps.events);
+    ({ anchors, genesis, gap } = pickAnchors(dateKey, deps.events));
+    notice = `Today's board is not playable on this dataset, so here is the newest one that is (${dateKey}).`;
+  }
   const anchorIds = new Set(anchors.map((anchor) => anchor.id));
+  // Anchors are already on the timeline and are never scored, so the rounds
+  // come from everyone else. `anchors: 0` is valid: no event is drawn twice.
   const rounds = buildBoard(dateKey, deps.events.filter((event) => !anchorIds.has(event.id)), { anchors: 0, rounds: ROUND_COUNT }).rounds;
   const board = { dateKey, anchors, rounds };
   const store = new GameStore(board, genesis.year, loadState(storage), storage, dateKey, byId);
@@ -406,7 +423,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       event.preventDefault();
       card.classList.add('card--dragging');
-      card.setPointerCapture?.(event.pointerId);
+      capturePointer(card, event.pointerId);
       card.dataset.dragId = String(event.pointerId);
       card.dataset.startX = String(event.clientX);
       updateGhost(event.clientX);
@@ -438,7 +455,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
     if (snapshot.phase !== 'playing') return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     event.preventDefault();
-    timelineWrap.setPointerCapture?.(event.pointerId);
+    capturePointer(timelineWrap, event.pointerId);
     pointerId = String(event.pointerId);
     updateGhost(event.clientX);
   });
@@ -493,6 +510,21 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
         break;
     }
   });
+
+  /**
+   * Capture the pointer so a drag survives leaving the element. Browsers throw
+   * NotFoundError on a synthetic pointerId, on a pointer that is already gone,
+   * and NotSupportedError when there is no active pointer — none of which
+   * should break a drag or a tap.
+   */
+  function capturePointer(target: Element, pointerId: number): void {
+    if (!Number.isInteger(pointerId)) return;
+    try {
+      target.setPointerCapture?.(pointerId);
+    } catch {
+      /* the drag still tracks through node-level pointermove events */
+    }
+  }
 
   function focusTimeline(): void {
     timelineWrap.focus({ preventScroll: true });
@@ -561,7 +593,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
       el('p', {}, document.createTextNode('You are playing as '), nameValue, document.createTextNode('.')),
       el('p', { text: `Streak ${current.streak} · best streak ${current.bestStreak} · best score ${current.bestScore === null ? '—' : formatScore(current.bestScore)} · ${dailyCount} saved day${dailyCount === 1 ? '' : 's'}.` }),
       el('p', { text: `This build holds ${byId.size} events, each with a citation link. Today's board is seeded from ${dateKey}, so everyone sees the same five events.` }),
-      el('p', { text: 'Nothing here leaves this browser: no cookies, no analytics, no network requests after the page loads. Erase my local data removes everything below.' }),
+      ...PRIVACY_POLICY.map((line) => el('p', { text: line })),
       el('div', { class: 'dialog__actions' }, rename, close),
     );
     dialog.append(paper);
