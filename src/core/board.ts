@@ -52,14 +52,18 @@ export function buildBoard(dateKey: string, events: readonly HistoryEvent[], opt
   if (!isValidDateKey(dateKey)) throw new RangeError(`Invalid board date "${dateKey}"`);
   const anchorsRequired = options.anchors ?? 1;
   const roundsRequired = options.rounds ?? ROUND_COUNT;
-  if (!Number.isInteger(anchorsRequired) || anchorsRequired < 1) {
-    throw new RangeError('A board needs at least one anchor');
+  // Zero anchors is valid: the board's rounds then come from a pool that
+  // already excludes the fixed events drawn on the timeline.
+  if (!Number.isInteger(anchorsRequired) || anchorsRequired < 0) {
+    throw new RangeError('Anchor count must be a whole number of 0 or more');
   }
   if (!Number.isInteger(roundsRequired) || roundsRequired < 1) {
     throw new RangeError('A board needs at least one round');
   }
   const needed = anchorsRequired + roundsRequired;
-  const unique = uniqueById(events);
+  // Sorted by id first, so the board depends on the day and the dataset — not
+  // on the order the caller happens to hand the events over in.
+  const unique = uniqueById(events).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (unique.length < needed) {
     throw new RangeError(`Need ${needed} distinct events to build a board, dataset has ${unique.length}`);
   }

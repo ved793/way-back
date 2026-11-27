@@ -1,10 +1,11 @@
 import type { HistoryEvent } from '../core/types';
 import { dateKeyOf, isValidDateKey, ROUND_COUNT } from '../core/board';
 import { formatYear } from '../core/dates';
-import { pickAnchors, pickNeighbours, trapFor, type Trap } from '../core/genesis';
+import { UnplayableBoardError, buildDateKey, pickAnchors, pickNeighbours, playableDateKey, trapFor, type Trap } from '../core/genesis';
 import { fitSpan, clampWidth, xToYear, type AxisGeometry, type AxisRange } from '../core/scale';
 import { formatScore, GRADE_LABEL, shareText, type ShareOutcome } from '../core/score';
 import { clearState, loadState, memoryStorage, saveState, type PersistedState } from '../core/storage';
+import { PRIVACY_POLICY } from '../core/site';
 import { GameStore, type GameSnapshot } from '../core/game';
 import { buildBoard } from '../core/board';
 import type { AppDeps } from './deps';
@@ -48,6 +49,21 @@ export function resolveDateKey(buildDate: string, now: Date, params: readonly st
   return { dateKey: requested, notice: null };
 }
 
+/**
+ * Last resort for an unplayable dataset: the earliest and latest events, so
+ * the page still renders a timeline and the notice instead of throwing.
+ */
+export function pickAnyAnchors(dateKey: string, events: readonly HistoryEvent[]): { anchors: readonly HistoryEvent[]; genesis: HistoryEvent; gap: number } {
+  const sorted = events.slice().sort((a, b) => a.year - b.year || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const genesis = sorted[0];
+  const companion = sorted[sorted.length - 1];
+  if (!genesis || !companion || genesis.id === companion.id) {
+    throw new Error(`WAY BACK needs two events to draw a board for ${dateKey}`);
+  }
+  const anchors = Object.freeze([genesis, companion]);
+  return { anchors, genesis, gap: Math.abs(companion.year - genesis.year) };
+}
+
 export function injectStyles(doc: Document = document): void {
   if (doc.getElementById(STYLE_ID)) return;
   const style = doc.createElement('style');
@@ -60,12 +76,36 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
   injectStyles();
   const storage = deps.storage;
   const byId = new Map(deps.events.map((event) => [event.id, event]));
-  const { dateKey, notice } = resolveDateKey(deps.buildDate, deps.now(), deps.readParams());
-  const { anchors, genesis, gap } = pickAnchors(dateKey, deps.events);
+  const resolved = resolveDateKey(buildDateKey(deps.buildDate), deps.now(), deps.readParams());
+  let dateKey = resolved.dateKey;
+  let notice = resolved.notice;
+  let anchors: ReturnType<typeof pickAnchors>['anchors'];
+  let genesis: ReturnType<typeof pickAnchors>['genesis'];
+  let gap: number;
+  try {
+    ({ anchors, genesis, gap } = pickAnchors(dateKey, deps.events));
+  } catch (error) {
+    // A readable daily board always exists for a shippable dataset; this only
+    // fires for a dataset that fails its own build checks. Never a blank page.
+    if (!(error instanceof UnplayableBoardError)) throw error;
+    try {
+      dateKey = playableDateKey(dateKey, deps.events);
+      ({ anchors, genesis, gap } = pickAnchors(dateKey, deps.events));
+      notice = `Today's board is not playable on this dataset, so here is the newest one that is (${dateKey}).`;
+    } catch (fallbackError) {
+      if (!(fallbackError instanceof UnplayableBoardError)) throw fallbackError;
+      ({ anchors, genesis, gap } = pickAnyAnchors(dateKey, deps.events));
+      notice = 'This dataset has no board anyone could read. The timeline is shown only so the page can say so.';
+    }
+  }
+  // Round 1 is measured from the later anchor, the one the axis is zoomed on.
+  const anchorPair = [anchors[0] as typeof genesis, anchors[1] as typeof genesis] as const;
   const anchorIds = new Set(anchors.map((anchor) => anchor.id));
+  // Anchors are already on the timeline and are never scored, so the rounds
+  // come from everyone else. `anchors: 0` is valid: no event is drawn twice.
   const rounds = buildBoard(dateKey, deps.events.filter((event) => !anchorIds.has(event.id)), { anchors: 0, rounds: ROUND_COUNT }).rounds;
   const board = { dateKey, anchors, rounds };
-  const store = new GameStore(board, genesis.year, loadState(storage), storage, dateKey, byId);
+  const store = new GameStore(board, anchorPair[1].year, loadState(storage), storage, dateKey, byId);
   const initialSpan = Math.max(gap * 2.6, MIN_INITIAL_SPAN);
 
   clear(root);
@@ -116,10 +156,10 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
 
   function currentRange(): AxisRange {
     const placedYears = snapshot.results.map((result) => result.actualYear);
-    const span = fitSpan([genesis.year, ...placedYears], initialSpan);
+    const span = fitSpan([anchorPair[0].year, ...placedYears], initialSpan);
     const margin = snapshot.results.length === 0 ? 0.75 : 0.3;
-    const low = Math.min(genesis.year, ...placedYears) - span * margin;
-    const high = Math.max(genesis.year, ...placedYears) + span * margin;
+    const low = Math.min(anchorPair[0].year, ...placedYears) - span * margin;
+    const high = Math.max(anchorPair[0].year, ...placedYears) + span * margin;
     return { start: Math.round(low), end: Math.round(high) };
   }
 
@@ -238,6 +278,17 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
         focusTimeline();
       });
       instrument.append(next);
+    } else if (snapshot.phase === 'finished') {
+      // The last reveal is the score: without an action here the player is
+      // stuck on the final card with no way back in.
+      const again = el('button', { class: 'btn', type: 'button', text: 'Play again' });
+      again.addEventListener('click', () => {
+        store.dispatch({ type: 'reset' });
+        ghost = null;
+        render();
+        focusTimeline();
+      });
+      instrument.append(again);
     }
   }
 
@@ -261,9 +312,9 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
       const order = reveal.event.year < reveal.previousYear ? 'before' : 'after';
       block.append(el('p', { class: 'reveal__detail', text: `That is ${formatGap(gap)} ${order} ${reveal.previousEvent.label}.` }));
     } else {
-      const gap = Math.abs(genesis.year - reveal.event.year);
-      const order = reveal.event.year < genesis.year ? 'before' : 'after';
-      block.append(el('p', { class: 'reveal__detail', text: `That is ${formatGap(gap)} ${order} your anchor, ${genesis.label.toLowerCase()}.` }));
+      const gap = Math.abs(anchorPair[1].year - reveal.event.year);
+      const order = reveal.event.year < anchorPair[1].year ? 'before' : 'after';
+      block.append(el('p', { class: 'reveal__detail', text: `That is ${formatGap(gap)} ${order} your anchor, ${anchorPair[1].label}.` }));
     }
     if (reveal.event.note) block.append(el('p', { class: 'reveal__detail', text: reveal.event.note }));
     block.append(
@@ -385,7 +436,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
 
   function commitGuess(): void {
     if (ghost === null || snapshot.phase !== 'playing') return;
-    store.dispatch({ type: 'place', offset: Math.round(ghost - genesis.year) });
+    store.dispatch({ type: 'place', offset: Math.round(ghost - anchorPair[1].year) });
     ghost = null;
     render();
     const reveal = revealSlot.querySelector<HTMLElement>('.reveal');
@@ -406,7 +457,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       event.preventDefault();
       card.classList.add('card--dragging');
-      card.setPointerCapture?.(event.pointerId);
+      capturePointer(card, event.pointerId);
       card.dataset.dragId = String(event.pointerId);
       card.dataset.startX = String(event.clientX);
       updateGhost(event.clientX);
@@ -438,7 +489,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
     if (snapshot.phase !== 'playing') return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     event.preventDefault();
-    timelineWrap.setPointerCapture?.(event.pointerId);
+    capturePointer(timelineWrap, event.pointerId);
     pointerId = String(event.pointerId);
     updateGhost(event.clientX);
   });
@@ -466,7 +517,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
     const fine = Math.max(1, Math.round(span / 400));
     const bump = (delta: number): void => {
       event.preventDefault();
-      ghost = Math.round((ghost ?? genesis.year) + delta);
+      ghost = Math.round((ghost ?? anchorPair[1].year) + delta);
       renderTimeline();
       renderRules();
       renderInstrument();
@@ -493,6 +544,21 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
         break;
     }
   });
+
+  /**
+   * Capture the pointer so a drag survives leaving the element. Browsers throw
+   * NotFoundError on a synthetic pointerId, on a pointer that is already gone,
+   * and NotSupportedError when there is no active pointer — none of which
+   * should break a drag or a tap.
+   */
+  function capturePointer(target: Element, pointerId: number): void {
+    if (!Number.isInteger(pointerId)) return;
+    try {
+      target.setPointerCapture?.(pointerId);
+    } catch {
+      /* the drag still tracks through node-level pointermove events */
+    }
+  }
 
   function focusTimeline(): void {
     timelineWrap.focus({ preventScroll: true });
@@ -561,7 +627,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
       el('p', {}, document.createTextNode('You are playing as '), nameValue, document.createTextNode('.')),
       el('p', { text: `Streak ${current.streak} · best streak ${current.bestStreak} · best score ${current.bestScore === null ? '—' : formatScore(current.bestScore)} · ${dailyCount} saved day${dailyCount === 1 ? '' : 's'}.` }),
       el('p', { text: `This build holds ${byId.size} events, each with a citation link. Today's board is seeded from ${dateKey}, so everyone sees the same five events.` }),
-      el('p', { text: 'Nothing here leaves this browser: no cookies, no analytics, no network requests after the page loads. Erase my local data removes everything below.' }),
+      ...PRIVACY_POLICY.map((line) => el('p', { text: line })),
       el('div', { class: 'dialog__actions' }, rename, close),
     );
     dialog.append(paper);
@@ -605,6 +671,13 @@ export function mountApp(root: HTMLElement, deps: AppDeps = defaultDeps()): AppH
       if (!disposed && !document.querySelector('dialog[open]')) openNameDialog(document.querySelector<HTMLElement>('.masthead__title') ?? timelineWrap);
     }, 500);
   }
+
+  // A read-only handle for the browser smoke test (scripts/browser-check.mjs)
+  // and for anyone debugging a live game. It holds no data of its own.
+  Object.defineProperty(window, '__wayback', {
+    value: Object.freeze({ dateKey, snapshot: () => store.snapshot() }),
+    configurable: true,
+  });
 
   return {
     store,
