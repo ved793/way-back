@@ -12,7 +12,7 @@ Wikipedia page that supports it.
 
 ## Requirements
 
-- Node.js 20.19 or newer (Node 22 is what CI uses)
+- Node.js 22 or newer (the Pages workflow and Capacitor CLI use Node 22)
 - npm 10 or newer
 
 ## Setup from a fresh clone
@@ -40,6 +40,8 @@ phone when it is on the same Wi-Fi.
 | `npm run preview` | Serve the built `dist/` locally. |
 | `npm run check:browser` | Optional: drive the built game in headless Chrome for a full five-round play-through and the privacy checks. Needs `dist/` (`npm run build` first) and Chrome at `/usr/bin/google-chrome` or `$CHROME_PATH`. |
 | `npm run check:citations` | Optional: ask the Wikipedia API whether every shipped citation page exists. Needs network. |
+| `npm run ios:sync` | `npm run build`, then copy `dist/` into the Xcode project (`npx cap sync ios`). Run after any web change. |
+| `npm run ios:open` | Open `ios/App/App.xcworkspace` in Xcode. Needs macOS and Xcode. |
 
 ## How the game works
 
@@ -90,6 +92,56 @@ npm test
 npm run build
 npm run check:citations   # optional, needs network
 ```
+
+## Deploying the web version (GitHub Pages)
+
+`.github/workflows/pages.yml` builds the site and publishes `dist/` on every
+push to `main`. It uses `actions/upload-pages-artifact` and
+`actions/deploy-pages`, and `vite.config.ts` sets `base: './'`, so the same
+build works under `https://<owner>.github.io/<repo>/` with no repository name
+baked in.
+
+One-time setup, by the repository owner:
+
+1. GitHub → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` (or run **Actions → Deploy to GitHub Pages → Run workflow**).
+
+The site is then at `https://<owner>.github.io/<repo>/`.
+
+## The App Store app (Capacitor iOS)
+
+`ios/` holds a real Xcode project that wraps this same build with Capacitor.
+The built site is copied into the app (`ios/App/App/public`), so the game plays
+fully offline and makes no network requests; the only thing that can leave the
+app is a citation link the player taps. There are no third-party SDKs, no
+analytics and no account. The display name and scores stay in the web view's
+`localStorage` on the device.
+
+- App name **WAY BACK**, bundle id `ca.fatelabs.wayback`.
+- `ios/App/App/PrivacyInfo.xcprivacy` declares no collected data, no tracking
+  and no accessed-API reasons, and must be in the copy bundle resources (it is).
+- Icon and launch screen are generated from the paper theme in
+  `Assets.xcassets`; `index.html` uses `viewport-fit=cover` and the layout pads
+  itself with `env(safe-area-inset-*)` for the notch and Dynamic Island.
+
+To build and run it on a phone:
+
+```sh
+npm ci
+npm run ios:sync          # build the web app and copy it into ios/
+npm run ios:open          # opens ios/App/App.xcworkspace in Xcode
+```
+
+In Xcode pick the **App** scheme, your team as the signing team (a free Apple
+ID works for your own phone), choose your iPhone as the destination and Run.
+The first launch on a device needs the phone to trust the developer certificate
+(Settings → General → VPN & Device Management).
+
+To ship to the App Store: in Xcode choose **Product → Archive**, then
+**Distribute App → App Store Connect**. That needs the paid Apple Developer
+Program and an App Store Connect record for `ca.fatelabs.wayback`. The project
+uses Swift Package Manager, so the Capacitor package resolves on first open
+(needs network once); after that the app itself never goes online.
 
 ## Privacy
 
