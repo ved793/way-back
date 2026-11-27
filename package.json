@@ -5,11 +5,13 @@
   "description": "WAY BACK — a free, accountless daily history timeline game.",
   "type": "module",
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "ios:sync": "npm run build && npx cap sync ios",
+    "ios:open": "npx cap open ios",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -18,10 +20,17 @@
     "check:citations": "node scripts/check-citations.mjs"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.3",
     "@types/node": "24.19.4",
     "happy-dom": "21.0.4",
+    "puppeteer-core": "24.43.1",
     "typescript": "5.9.3",
     "vite": "7.3.8",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3"
   }
 }

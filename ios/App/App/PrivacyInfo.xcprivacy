@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    WHAT DOES THIS SAY: WAY BACK collects no data and tracks no one. The game
+    ships its whole event set, styles and citations inside the app bundle; it
+    has no account, no backend, no analytics and no third-party SDK. The name
+    the player types and their scores stay in the web view's localStorage on
+    the device.
+
+    WHY IT IS HERE: App Store Connect asks for a privacy manifest since May
+    2024. An empty NSAccessibility / NSPrivacyAccessedAPITypes set is correct
+    for this app, and NSPrivacyTracking must be false.
+  -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array/>
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array/>
+</dict>
+</plist>
